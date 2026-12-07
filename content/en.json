@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "title": "Hakaya — Restaurant & Café",
+    "desc": "Hakaya restaurant and café: home-style Egyptian cooking with a modern touch. Breakfast, mains, desserts and coffee. Order on WhatsApp or book a table."
+  },
+  "brand": { "name": "HAKAYA", "nameAr": "Hakaya", "sub": "Restaurant & Café" },
+  "nav": { "home": "Home", "menu": "Menu", "about": "Our Story", "reserve": "Book a Table", "gallery": "Gallery", "contact": "Contact" },
+  "top": { "hours": "Open daily, 9:00 am – 12:00 am", "note": "Maadi — Cairo" },
+  "cta": {
+    "book": "Book a table", "menu": "See the menu", "wa": "Order on WhatsApp",
+    "call": "Call us", "dir": "Location", "all": "Full menu", "send": "Send booking on WhatsApp"
+  },
+  "home": {
+    "eyebrow": "Egyptian kitchen, modern touch",
+    "h1": "Home cooking <em>with feeling</em>, from our kitchen to your table",
+    "lead": "We cook from the morning: foul on the fire, baladi bread out of the oven, vegetables from the market. Come for breakfast, or send your order on WhatsApp and stay home.",
+    "introKicker": "Our story",
+    "introH": "A small kitchen, recipes from home",
+    "introP": "Hakaya started in a family kitchen: the same marinades, the same patience over a low flame, in a newer setting you can sit in.",
+    "introP2": "No preservatives, no stock cubes. What's on the plate is what was in the market that morning.",
+    "notes": [
+      "Fresh Egyptian breakfast, 9 am to 12 pm",
+      "Coffee roasted for us every week",
+      "Family seating and shisha on the terrace"
+    ],
+    "menuKicker": "From the menu",
+    "menuH": "Dishes people come back for",
+    "menuP": "These are the plates guests keep returning for. The full menu has more than 40 dishes.",
+    "galKicker": "The place",
+    "galH": "The table, the light, the smell",
+    "galP": "Photos from an ordinary day here.",
+    "quotesKicker": "Guest notes",
+    "quotesH": "What people say",
+    "quotes": [
+      { "q": "The best foul I've had in Cairo, and the bread was still warm.", "a": "Mostafa A.", "r": "Guest" },
+      { "q": "Quiet corner and proper coffee. I come every Friday now.", "a": "Nour H.", "r": "Guest" },
+      { "q": "Ordered koshary on WhatsApp, arrived hot in 25 minutes.", "a": "Karim S.", "r": "Delivery" }
+    ],
+    "reserveKicker": "Your table is waiting",
+    "reserveH": "Book before you come",
+    "reserveP": "Pick the day, the time and how many of you, and we'll confirm on WhatsApp within minutes."
+  },
+  "menu": {
+    "kicker": "Menu",
+    "h": "Everything we cook",
+    "p": "Prices in Egyptian pounds. Every dish is made to order, so give us 15–20 minutes.",
+    "note": "Any allergies? Tell us before you order.",
+    "cats": [
+      { "id": "breakfast", "label": "Breakfast" },
+      { "id": "sandwich", "label": "Sandwiches" },
+      { "id": "main", "label": "Mains" },
+      { "id": "dessert", "label": "Desserts" },
+      { "id": "drink", "label": "Drinks" }
+    ],
+    "items": [
+      { "cat": "breakfast", "name": "Foul with hot oil", "latin": "Foul", "desc": "Baladi fava beans with cumin, lemon and hot oil, warm baladi bread.", "price": 45, "art": "bowl" },
+      { "cat": "breakfast", "name": "Egg shakshuka", "latin": "Shakshuka", "desc": "Tomato, green pepper and farm eggs, with feta.", "price": 85, "art": "egg" },
+      { "cat": "breakfast", "name": "Ta'meya with sesame", "latin": "Ta'meya", "desc": "Four crisp patties with tahini and fresh greens.", "price": 40, "art": "leaf" },
+      { "cat": "breakfast", "name": "Basterma eggs", "latin": "Basterma Eggs", "desc": "Scrambled eggs with basterma on toasted bread.", "price": 75, "art": "egg" },
+      { "cat": "sandwich", "name": "Alexandrian liver", "latin": "Kebda", "desc": "Liver with Alexandrian spices and chilli in a soft bun.", "price": 70, "art": "flame" },
+      { "cat": "sandwich", "name": "Grilled halloumi", "latin": "Halloumi", "desc": "Halloumi, zaatar and cherry tomato in saj bread.", "price": 95, "art": "cheese" },
+      { "cat": "sandwich", "name": "Baladi beef burger", "latin": "Beef Burger", "desc": "180g local beef, cheddar, pickles and our house sauce.", "price": 130, "art": "burger" },
+      { "cat": "main", "name": "Hakaya koshary", "latin": "Koshary", "desc": "Rice, lentils and pasta with sauce and crisp onions.", "price": 75, "art": "bowl" },
+      { "cat": "main", "name": "Molokhia with chicken", "latin": "Molokhia", "desc": "Molokhia with garlic and coriander, half a chicken and rice.", "price": 140, "art": "leaf" },
+      { "cat": "main", "name": "Okra with lamb", "latin": "Bamia", "desc": "Baby okra stewed with tomato and lamb, served with rice.", "price": 165, "art": "bowl" },
+      { "cat": "main", "name": "Grilled bolti", "latin": "Grilled Bolti", "desc": "Fresh bolti over charcoal with cumin and lemon, plus salad.", "price": 190, "art": "fish" },
+      { "cat": "dessert", "name": "Om Ali", "latin": "Om Ali", "desc": "Milk, nuts and cinnamon, straight out of the oven.", "price": 80, "art": "cake" },
+      { "cat": "dessert", "name": "Rice pudding", "latin": "Rice Pudding", "desc": "Creamy rice pudding with cinnamon, served cold.", "price": 55, "art": "cake" },
+      { "cat": "dessert", "name": "Konafa with nuts", "latin": "Konafa", "desc": "Fine konafa with hazelnut, almond and mahalabia.", "price": 90, "art": "cake" },
+      { "cat": "drink", "name": "Turkish coffee", "latin": "Turkish Coffee", "desc": "Our own roast, made the way you like it.", "price": 35, "art": "cup" },
+      { "cat": "drink", "name": "Latte", "latin": "Latte", "desc": "Double espresso with steamed milk.", "price": 55, "art": "cup" },
+      { "cat": "drink", "name": "Sugarcane juice", "latin": "Sugarcane", "desc": "Pressed fresh in front of you.", "price": 30, "art": "glass" },
+      { "cat": "drink", "name": "Iced hibiscus", "latin": "Hibiscus", "desc": "Hibiscus with lemon and mint, served iced.", "price": 35, "art": "glass" }
+    ]
+  },
+  "about": {
+    "kicker": "Our story",
+    "h": "From a home kitchen to the table",
+    "p": "Hakaya is a small place in Maadi, opened so people can find real home cooking without spending hours in the kitchen.",
+    "storyH": "How it started",
+    "story": [
+      "It began in 2019 in a small flat kitchen. We cooked breakfast for the neighbours at weekends, and the orders grew until we needed a real place.",
+      "Today there is an open kitchen where you can watch your food being made, and a small terrace that seats 24.",
+      "We shop at the market every morning, and nothing is kept from one day to the next."
+    ],
+    "valuesH": "How we work",
+    "values": [
+      { "t": "Market every day", "d": "Vegetables, meat and fish bought each morning from the Maadi market." },
+      { "t": "Open kitchen", "d": "You can watch your plate being made, no curtain." },
+      { "t": "No preservatives", "d": "Everything is cooked on the fire. No stock cubes, no tinned sauces." },
+      { "t": "Clear prices", "d": "The price in the menu is what you pay, with no extras." }
+    ],
+    "teamH": "In the kitchen",
+    "team": [
+      { "n": "Umm Khaled", "r": "Chef and recipes", "d": "Keeper of the original recipes, checking every plate that leaves." },
+      { "n": "Hassan", "r": "Executive chef", "d": "14 years in Cairo kitchens, in charge of the grill." },
+      { "n": "Mai", "r": "Coffee and pastry", "d": "Chooses the beans and bakes every morning." }
+    ]
+  },
+  "reserve": {
+    "kicker": "Book a table",
+    "h": "Tell us when you're coming",
+    "p": "Booking is free and confirmed on WhatsApp. For more than 10 guests, call us a day ahead.",
+    "formH": "Booking details",
+    "name": "Name",
+    "namePh": "Your name",
+    "date": "Day",
+    "time": "Time",
+    "guests": "Guests",
+    "area": "Preferred area",
+    "areas": ["Inside", "Terrace", "Either"],
+    "note": "Notes (optional)",
+    "notePh": "Birthday, high chair, allergies...",
+    "summary": "Will be sent on WhatsApp:",
+    "policyH": "Before you book",
+    "policy": [
+      "We hold the table for 20 minutes past your booking time.",
+      "The booking is confirmed by a WhatsApp message from the restaurant.",
+      "For groups over 10, call the number."
+    ],
+    "slots": ["12:00 pm", "1:00 pm", "2:00 pm", "3:00 pm", "6:00 pm", "7:00 pm", "8:00 pm", "9:00 pm", "10:00 pm"]
+  },
+  "gallery": {
+    "kicker": "Gallery",
+    "h": "The place itself",
+    "p": "Photos of the room, the terrace and the kitchen.",
+    "items": [
+      { "t": "The terrace", "d": "14 tables under the trees", "cls": "g1", "art": "leaf" },
+      { "t": "Open kitchen", "d": "Cooked in front of you", "cls": "g2", "art": "flame" },
+      { "t": "Breakfast", "d": "9 am to 12 pm, every day", "cls": "g3", "art": "egg" },
+      { "t": "Coffee", "d": "Roasted for the house", "cls": "g4", "art": "cup" },
+      { "t": "Pastry", "d": "Baked each morning", "cls": "g5", "art": "cake" },
+      { "t": "The dining room", "d": "18 tables inside", "cls": "g6", "art": "table" }
+    ]
+  },
+  "contact": {
+    "kicker": "Contact",
+    "h": "Come by or call us",
+    "p": "WhatsApp is fastest. We answer from 9 am to midnight.",
+    "addrH": "Address",
+    "addr": "47 Street 9, Maadi, Cairo",
+    "addrNote": "Nearest metro: Maadi — 7 minutes on foot",
+    "phoneH": "Phone",
+    "hoursH": "Hours",
+    "hours": [
+      { "d": "Sat — Thu", "t": "9:00 am — 12:00 am" },
+      { "d": "Friday", "t": "11:00 am — 1:00 am" },
+      { "d": "Breakfast", "t": "9:00 am — 12:00 pm" }
+    ],
+    "deliveryH": "Delivery",
+    "delivery": "We deliver in Maadi and Dar El Salam from 11 am to 11 pm. Minimum order 100 EGP.",
+    "faqH": "Common questions",
+    "faq": [
+      { "q": "Do you take cards?", "a": "Yes — Visa, Mastercard and cash." },
+      { "q": "Do you serve shisha?", "a": "On the terrace only, not inside." },
+      { "q": "Do you host events?", "a": "Yes, for groups of 15 to 30. Call us a day ahead." }
+    ]
+  },
+  "foot": {
+    "about": "A restaurant and café in Maadi. Home cooking, made fresh every morning.",
+    "linksH": "Pages",
+    "contactH": "Contact",
+    "demo": "Demo website — fictional names and data",
+    "rights": "All rights reserved"
+  },
+  "js": {
+    "required": "Please add your name and pick a day and time.",
+    "guestsOne": "guest",
+    "guestsMany": "guests",
+    "summaryTpl": "Table booking for {name} — {date} at {time} — {guests} {unit} — {area}",
+    "noteTpl": "Notes: {note}",
+    "waIntro": "Hello, I'd like to book a table."
+  }
+}
