@@ -245,3 +245,44 @@ ul{margin:0;padding:0;list-style:none}
 .faq-row b{font-size:16px}
 .faq-row p{font-size:14.5px;color:var(--ink-soft)}
 html[dir="rtl"] .arrow-i{transform:scaleX(-1)}
+
+/* ================= visual upgrade layer ================= */
+:root{
+  --terra-50:#FBEDE7; --terra-100:#F5D9CE; --terra-700:#93371F;
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px;
+  --sh1:0 1px 2px rgba(42,33,27,.08);
+  --sh2:0 14px 30px -18px rgba(42,33,27,.35);
+  --sh3:0 26px 60px -30px rgba(42,33,27,.45);
+}
+.hero h1{max-width:20ch;overflow-wrap:break-word}
+.hero-art{filter:drop-shadow(0 26px 40px rgba(0,0,0,.18))}
+/* trust bar */
+.trustbar{background:var(--cream-2);border-bottom:1px solid var(--line)}
+.trustbar .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);padding-block:var(--s2)}
+.trustbar>div>div{display:flex;align-items:center;gap:12px}
+.trustbar .ti{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;box-shadow:var(--sh1)}
+.trustbar .ti svg{width:20px;height:20px;stroke:var(--terra);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.trustbar b{display:block;font-size:14.5px;color:var(--ink)}
+.trustbar small{font-size:12.5px;color:var(--ink-soft)}
+/* dishes */
+.dish{border-radius:12px;transition:background .16s,box-shadow .16s,padding .16s}
+.dish:hover{background:var(--paper);box-shadow:var(--sh2);padding-inline:12px;border-bottom-color:transparent}
+.dish-art{background:linear-gradient(150deg,#FDEFE2,var(--cream-2));border-color:rgba(185,74,43,.18);box-shadow:var(--sh1)}
+.dish-art svg{fill:rgba(185,74,43,.18);stroke:var(--terra)}
+.dish-price{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.dish-name{font-weight:700}
+.section{padding-block:var(--s5)}
+.hero .wrap{padding-block:var(--s5) var(--s5)}
+/* footer */
+.foot{padding-block:var(--s5) var(--s2)}
+.foot .cols{grid-template-columns:1.6fr 1fr 1fr 1.1fr;gap:var(--s3)}
+@media(max-width:980px){
+  .trustbar .wrap{grid-template-columns:1fr;gap:10px;padding-block:var(--s2)}
+  .foot .cols{grid-template-columns:1fr 1fr;gap:var(--s3)}
+}
+@media(max-width:680px){
+  .foot .cols{grid-template-columns:1fr}
+  .section{padding-block:var(--s4)}
+  .hero .wrap{padding-block:var(--s4)}
+  .dish-price{font-size:16px}
+}
