@@ -417,7 +417,7 @@
   }
 
   function load() {
-    var url = "content/" + lang + ".json?v=2";
+    var url = "content/" + lang + ".json?v=3";
     fetch(url, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
       data = d;
       applyDir();
