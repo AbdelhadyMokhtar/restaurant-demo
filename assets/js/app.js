@@ -89,6 +89,9 @@
           "<div><h4>" + esc(t("foot.contactH")) + '</h4><div class="foot-links">' +
             '<a class="num" href="tel:' + (C.phone || "").replace(/\s/g, "") + '">' + esc(C.phone || "") + "</a>" +
             '<a href="' + waLink(t("js.waIntro")) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+            '<a href="reserve.html">' + esc(t("cta.book")) + "</a>" +
+          "</div></div>" +
+          "<div><h4>" + (lang === "ar" ? "العنوان والمواعيد" : "Location &amp; hours") + '</h4><div class="foot-links">' +
             '<span style="opacity:.75">' + esc(t("contact.addr")) + "</span>" +
             '<span style="opacity:.75">' + esc(t("top.hours")) + "</span>" +
           "</div></div>" +
@@ -212,6 +215,10 @@
             '<path d="M78 70c0-9 7-11 7-20M100 70c0-9 7-11 7-20" stroke-opacity=".55"/>' +
           "</svg></div>" +
       "</div></section>" +
+      '<div class="trustbar"><div class="wrap">' + (t("home.trust") || []).map(function (x, i) {
+        var tic = ["leaf", "clock", "wa"][i] || "check";
+        return '<div><span class="ti">' + ic(tic) + "</span><span><b>" + esc(x.t) + "</b><small>" + esc(x.d) + "</small></span></div>";
+      }).join("") + "</div></div>" +
 
       '<section class="section"><div class="wrap split">' +
         '<div class="art">' + bigArt() + "</div>" +
@@ -410,7 +417,7 @@
   }
 
   function load() {
-    var url = "content/" + lang + ".json";
+    var url = "content/" + lang + ".json?v=2";
     fetch(url, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
       data = d;
       applyDir();
