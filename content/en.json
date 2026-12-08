@@ -442,5 +442,18 @@
     "summaryTpl": "Table booking for {name} — {date} at {time} — {guests} {unit} — {area}",
     "noteTpl": "Notes: {note}",
     "waIntro": "Hello, I'd like to book a table."
+  },
+  "calc": {
+    "kicker": "Gathering calculator",
+    "h": "Price your gathering before you book",
+    "p": "Pick a dish and the headcount. The estimate updates live and you can send it on WhatsApp.",
+    "guestsL": "Guests",
+    "dishL": "Dish",
+    "totalL": "Estimate",
+    "unit": "EGP",
+    "hint": "More than 10 guests? Call us a day ahead and we will arrange it.",
+    "cta": "Book the gathering on WhatsApp",
+    "note": "One dish per guest from the menu. Drinks and service are not included; the final price is confirmed with the booking.",
+    "msgHdr": "Hello, I would like to book a gathering:"
   }
 }

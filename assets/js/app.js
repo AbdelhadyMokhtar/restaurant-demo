@@ -434,3 +434,183 @@
   }
   load();
 })();
+
+/* ================= PRO layer: reveal, count-up, gathering calculator ================= */
+(function () {
+  "use strict";
+  var C = window.CONFIG || {};
+  var RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var STAG = ".dish,.card,.gal button,.calc-opts button";
+  var CNT = ".stat b,.count b";
+
+  function toNum(v) {
+    return parseFloat(String(v).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[^0-9.]/g, "")) || 0;
+  }
+  function animNum(el, to) {
+    if (!el) return; to = Math.round(to);
+    if (RM) { el.textContent = to.toLocaleString("en-US"); return; }
+    var from = toNum(el.textContent);
+    el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+    if (from === to) { el.textContent = to.toLocaleString("en-US"); return; }
+    var t0 = performance.now(), D = 540;
+    function step(now) {
+      var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (to - from) * e).toLocaleString("en-US");
+      if (k < 1) requestAnimationFrame(step); else el.textContent = to.toLocaleString("en-US");
+    }
+    requestAnimationFrame(step);
+  }
+  function countUp(el) {
+    if (el.__c) return; el.__c = 1;
+    var raw = el.textContent.trim();
+    var m = raw.match(/^([^0-9٠-٩]*)([0-9٠-٩][0-9٠-٩,.]*)([^0-9]*)$/);
+    if (!m) return;
+    var pre = m[1], digits = m[2], suf = m[3], target = toNum(digits);
+    if (!isFinite(target) || target <= 0) return;
+    if (RM) { el.textContent = raw; return; }
+    var dec = (digits.split(".")[1] || "").length, t0 = performance.now(), D = 900;
+    function step(now) {
+      var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3), v = target * e;
+      el.textContent = pre + (dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-US")) + suf;
+      if (k < 1) requestAnimationFrame(step); else el.textContent = raw;
+    }
+    el.textContent = pre + (dec ? (0).toFixed(dec) : "0") + suf;
+    requestAnimationFrame(step);
+  }
+
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      if (en.target.hasAttribute("data-cnt")) countUp(en.target);
+      else en.target.classList.add("in");
+      io.unobserve(en.target);
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }) : null;
+  function watch(el) {
+    if (!io) { el.classList.add("in"); if (el.hasAttribute("data-cnt")) countUp(el); return; }
+    io.observe(el);
+  }
+  var busy = false;
+  function enhance() {
+    if (busy) return; busy = true;
+    var root = document.querySelector("[data-render]") || document.body;
+    if (root) {
+      Array.prototype.forEach.call(root.querySelectorAll("section,.band,.strip,.calc"), function (s) {
+        if (s.classList.contains("reveal") || s.closest(".hero") || s.id === "calc") return;
+        s.classList.add("reveal"); watch(s);
+      });
+      Array.prototype.forEach.call(root.querySelectorAll(STAG), function (el) {
+        if (el.classList.contains("reveal")) return;
+        var sibs = el.parentNode ? el.parentNode.children : [], idx = Array.prototype.indexOf.call(sibs, el);
+        el.classList.add("reveal");
+        el.style.setProperty("--d", Math.min(idx, 6) * 70 + "ms");
+        watch(el);
+      });
+      Array.prototype.forEach.call(root.querySelectorAll(CNT), function (el) {
+        if (el.hasAttribute("data-cnt")) return;
+        el.setAttribute("data-cnt", "1"); watch(el);
+      });
+    }
+    busy = false;
+  }
+
+  /* ---- gathering calculator ---- */
+  function waLink(x) { return "https://wa.me/" + (C.whatsapp || "") + "?text=" + encodeURIComponent(x); }
+  function lang() { return document.documentElement.lang === "en" ? "en" : "ar"; }
+  var DATA = null;
+  function loadData() {
+    if (DATA) return Promise.resolve(DATA);
+    return fetch("content/" + lang() + ".json", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { DATA = d; return d; });
+  }
+  function build(d) {
+    var items = ((d.menu && d.menu.items) || []).filter(function (x) { return x.price; }).slice(0, 4);
+    if (!items.length) return "";
+    var c = d.calc || {};
+    return '<section class="calc" id="calc" data-msg-hdr="' + (c.msgHdr || "") + '" data-unit="' + (c.unit || "") + '"' +
+      ' data-guests-l="' + (c.guestsL || "") + '" data-dish-l="' + (c.dishL || "") + '" data-total-l="' + (c.totalL || "") + '"' +
+      ' data-hint="' + (c.hint || "") + '"><div class="wrap"><div class="calc-in">' +
+      '<div class="calc-hd"><span class="eyebrow">' + (c.kicker || "") + "</span><h2>" + (c.h || "") + "</h2><p>" + (c.p || "") + "</p></div>" +
+      '<div class="calc-bd">' +
+      '<div class="calc-f"><span class="calc-l">' + (c.dishL || "") + '</span><div class="calc-opts" id="rcDish">' +
+      items.map(function (x, i) {
+        return '<button type="button" data-price="' + x.price + '" data-name="' + String(x.name).replace(/"/g, "&quot;") + '"' + (i === 0 ? ' class="on"' : "") + ">" +
+          x.name + "<small>" + x.price + " " + (c.unit || "") + "</small></button>";
+      }).join("") + "</div></div>" +
+      '<label class="calc-f"><span class="calc-l">' + (c.guestsL || "") + '<b id="rcGuestsOut">8</b></span>' +
+      '<input type="range" id="rcGuests" min="2" max="40" step="1" value="8" aria-label="' + (c.guestsL || "") + '"></label>' +
+      '<p class="calc-hint" id="rcHint"></p>' +
+      '<div class="calc-out"><span>' + (c.totalL || "") + '</span><b id="rcTotal">0</b><small>' + (c.unit || "") + "</small></div>" +
+      '<a class="btn btn-terra calc-cta" id="rcCta" href="#" target="_blank" rel="noopener">' + (c.cta || "") + "</a>" +
+      '<p class="calc-note">' + (c.note || "") + "</p>" +
+      "</div></div></div></section>";
+  }
+  function calc() {
+    if (document.getElementById("calc")) return;
+    var host = document.querySelector("[data-render]");
+    if (!host || !host.children.length) return;
+    loadData().then(function (d) {
+      if (document.getElementById("calc")) return;
+      var html = build(d);
+      if (!html) return;
+      host.insertAdjacentHTML("beforeend", html);
+      wire(d);
+    }).catch(function () {});
+  }
+  function wire(d) {
+    var box = document.getElementById("calc");
+    if (!box || box.__w) return;
+    box.__w = 1;
+    var st = { guests: 8, dish: null };
+    var inp = document.getElementById("rcGuests"), out = document.getElementById("rcGuestsOut");
+    var tot = document.getElementById("rcTotal"), hint = document.getElementById("rcHint");
+    var cta = document.getElementById("rcCta");
+    var unit = box.getAttribute("data-unit") || "";
+    function picked() {
+      var b = box.querySelector("#rcDish button.on");
+      return b ? { price: parseFloat(b.getAttribute("data-price")) || 0, name: b.getAttribute("data-name") || "" } : { price: 0, name: "" };
+    }
+    function render() {
+      st.dish = picked();
+      var total = st.guests * st.dish.price;
+      animNum(tot, total);
+      if (out) out.textContent = st.guests;
+      if (hint) {
+        var big = st.guests > 10;
+        hint.className = "calc-hint" + (big ? " bad" : "");
+        hint.textContent = big ? box.getAttribute("data-hint") : "";
+      }
+      var msg = box.getAttribute("data-msg-hdr") + "\n" +
+        "• " + box.getAttribute("data-guests-l") + ": " + st.guests + "\n" +
+        "• " + box.getAttribute("data-dish-l") + ": " + st.dish.name + " × " + st.guests + "\n" +
+        box.getAttribute("data-total-l") + ": " + total + " " + unit;
+      if (cta) cta.href = waLink(msg);
+    }
+    if (inp) inp.addEventListener("input", function () { st.guests = parseInt(inp.value, 10) || 1; render(); });
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("#rcDish button");
+      if (!b) return;
+      Array.prototype.forEach.call(b.parentNode.children, function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      render();
+    });
+    render();
+    enhance();
+  }
+
+  function boot() {
+    var host = document.querySelector("[data-render]");
+    if (host && !host.__mo) {
+      host.__mo = 1;
+      new MutationObserver(function () { setTimeout(function () { enhance(); calc(); }, 60); }).observe(host, { childList: true });
+    }
+    enhance(); calc();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  var iv = setInterval(function () {
+    var host = document.querySelector("[data-render]");
+    if (host && host.children.length) { clearInterval(iv); boot(); }
+  }, 80);
+})();
