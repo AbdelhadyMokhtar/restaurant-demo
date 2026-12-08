@@ -152,7 +152,7 @@
     function fmtDate(v) {
       if (!v) return "";
       var d = new Date(v + "T12:00:00");
-      try { return d.toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { weekday: "short", day: "numeric", month: "long" }); }
+      try { return d.toLocaleDateString(lang === "ar" ? "ar-EG-u-nu-latn" : "en-GB", { weekday: "short", day: "numeric", month: "long" }); }
       catch (e) { return v; }
     }
     function build() {
