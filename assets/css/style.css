@@ -286,3 +286,5 @@ html[dir="rtl"] .arrow-i{transform:scaleX(-1)}
   .hero .wrap{padding-block:var(--s4)}
   .dish-price{font-size:16px}
 }
+/* phone/number bidi isolation */
+.phn{unicode-bidi:isolate;direction:ltr;display:inline-block;white-space:nowrap}

@@ -61,7 +61,7 @@
           '<span class="sep">•</span>' +
           '<span>' + esc(t("top.note")) + "</span>" +
           '<span class="sep">•</span>' +
-          '<a class="num" href="tel:' + (C.phone || "").replace(/\s/g, "") + '">' + esc(C.phone || "") + "</a>" +
+          '<a class="num phn" href="tel:' + (C.phone || "").replace(/\s/g, "") + '">' + esc(C.phone || "") + "</a>" +
         "</div></div>" +
         '<div class="masthead"><div class="wrap">' +
           '<div class="mast-side">' + esc(t("top.note")) + "</div>" +
@@ -87,7 +87,7 @@
             '<a href="case-study.html">' + (lang === "ar" ? "دراسة الحالة" : "Case study") + "</a>" +
           "</div></div>" +
           "<div><h4>" + esc(t("foot.contactH")) + '</h4><div class="foot-links">' +
-            '<a class="num" href="tel:' + (C.phone || "").replace(/\s/g, "") + '">' + esc(C.phone || "") + "</a>" +
+            '<a class="num phn" href="tel:' + (C.phone || "").replace(/\s/g, "") + '">' + esc(C.phone || "") + "</a>" +
             '<a href="' + waLink(t("js.waIntro")) + '" target="_blank" rel="noopener">WhatsApp</a>' +
             '<a href="reserve.html">' + esc(t("cta.book")) + "</a>" +
           "</div></div>" +
@@ -330,7 +330,7 @@
       '<section class="section"><div class="wrap c-grid">' +
         '<div class="c-list">' +
           '<div class="c-row">' + ic("pin") + "<div><small>" + esc(t("contact.addrH")) + "</small><b>" + esc(t("contact.addr")) + '</b><p style="font-size:13.5px;color:var(--ink-soft)">' + esc(t("contact.addrNote")) + "</p></div></div>" +
-          '<div class="c-row">' + ic("phone") + "<div><small>" + esc(t("contact.phoneH")) + '</small><b><a class="num" href="tel:' + (C.phone || "").replace(/\s/g, "") + '">' + esc(C.phone || "") + '</a></b><p style="font-size:13.5px;color:var(--ink-soft)">' + (lang === "ar" ? "واتساب" : "WhatsApp") + ': <span class="num">' + esc(C.phone || "") + "</span></p></div></div>" +
+          '<div class="c-row">' + ic("phone") + "<div><small>" + esc(t("contact.phoneH")) + '</small><b><a class="num phn" href="tel:' + (C.phone || "").replace(/\s/g, "") + '">' + esc(C.phone || "") + '</a></b><p style="font-size:13.5px;color:var(--ink-soft)">' + (lang === "ar" ? "واتساب" : "WhatsApp") + ': <span class="num phn">' + esc(C.phone || "") + "</span></p></div></div>" +
           '<div class="c-row">' + ic("bowl") + "<div><small>" + esc(t("contact.deliveryH")) + "</small><p>" + esc(t("contact.delivery")) + "</p></div></div>" +
         "</div>" +
         "<div>" +
